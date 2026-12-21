@@ -1,84 +1,23 @@
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const username = url.searchParams.get("username");
+local username = game:GetService("Players").LocalPlayer.Name
 
-    if (!username) {
-      return new Response("Usuario nao informado", {
-        status: 400
-      });
-    }
+local response = request({
+    Url = "https://ocean-life-loader.cadn-gta.workers.dev/?username=" .. username,
+    Method = "GET"
+})
 
-    // CONFIGURACOES DO GITHUB
+if response.StatusCode == 200 then
+    local func, err = loadstring(response.Body)
 
-    const githubApi =
-      "https://api.github.com/repos/Agressive666/-OceanLife/contents/";
-
-    const headers = {
-      "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
-      "Accept": "application/vnd.github.raw+json",
-      "User-Agent": "ocean-life-loader"
-    };
-
-    // BAIXAR WHITELIST
-
-    const whitelistResponse = await fetch(
-      githubApi + "whitelist.txt",
-      { headers }
-    );
-
-    if (!whitelistResponse.ok) {
-      return new Response(
-        "Erro ao acessar whitelist: " + whitelistResponse.status,
-        { status: 500 }
-      );
-    }
-
-    const whitelistText = await whitelistResponse.text();
-
-    // PROCESSAR WHITELIST
-
-    const normalizedUsername = username.trim().toLowerCase();
-
-    const whitelist = whitelistText
-      .split(/\r?\n/)
-      .map(name => name.trim().toLowerCase())
-      .filter(name => name.length > 0);
-
-    if (!whitelist.includes(normalizedUsername)) {
-      return new Response("WHITELIST_ERROR", {
-        status: 403,
-        headers: {
-          "Content-Type": "text/plain",
-          "Cache-Control": "no-store"
-        }
-      });
-    }
-
-    // BAIXAR SCRIPT PRIVADO
-
-    const scriptResponse = await fetch(
-      githubApi + "ontop.lua",
-      { headers }
-    );
-
-    if (!scriptResponse.ok) {
-      return new Response(
-        "Erro ao acessar script: " + scriptResponse.status,
-        { status: 500 }
-      );
-    }
-
-    const script = await scriptResponse.text();
-
-    // ENTREGAR SCRIPT
-
-    return new Response(script, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-store"
-      }
-    });
-  }
-};
+    if func then
+        local success, runtimeError = pcall(func)
+        if not success then
+            warn(runtimeError)
+        end
+    else
+        warn(err)
+    end
+elseif response.StatusCode == 403 then
+    warn("WHITELIST_ERROR")
+else
+    warn("SERVER_ERROR: " .. tostring(response.StatusCode))
+end

@@ -3,7 +3,6 @@ local b = game:GetService("TweenService")
 local c = a.LocalPlayer or a.PlayerAdded:Wait()
 local d = c.Name
 local e = string.format("%s://%s/?username=%s", "https", "ocean-life-loader.cadn-gta.workers.dev", d)
-
 local function f()
 	local g = c:WaitForChild("PlayerGui")
 	local h = g:FindFirstChild("OceanLifeLoaderError")

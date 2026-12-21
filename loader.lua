@@ -1,193 +1,192 @@
-local Players = game:GetService("Players")
-local TweenService = game:GetService("TweenService")
+local a=game:GetService("Players")
+local b=game:GetService("TweenService")
+local c=a.LocalPlayer or a.PlayerAdded:Wait()
+local d=c.Name
+local e="https://workers.dev"..d
 
-local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
-local Username = LocalPlayer.Name
-local WORKER_URL = "https://ocean-life-loader.cadn-gta.workers.dev/?username=" .. Username
+local function f()
+local g=c:WaitForChild("PlayerGui")
+local h=g:FindFirstChild("OceanLifeLoaderError")
+if h then h:Destroy() end
 
-local function ShowAccessDenied()
-	local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
-	local OldGui = PlayerGui:FindFirstChild("OceanLifeLoaderError")
-	if OldGui then
-		OldGui:Destroy()
-	end
+local i=Instance.new("ScreenGui")
+i.Name="OceanLifeLoaderError"
+i.ResetOnSpawn=false
+i.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+i.Parent=g
 
-	local ScreenGui = Instance.new("ScreenGui")
-	ScreenGui.Name = "OceanLifeLoaderError"
-	ScreenGui.ResetOnSpawn = false
-	ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	ScreenGui.Parent = PlayerGui
+local j=Instance.new("Frame")
+j.Size=UDim2.new(1,0,1,0)
+j.BackgroundColor3=Color3.fromRGB(0,0,0)
+j.BackgroundTransparency=1
+j.BorderSizePixel=0
+j.Parent=i
 
-	local Overlay = Instance.new("Frame")
-	Overlay.Size = UDim2.new(1, 0, 1, 0)
-	Overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-	Overlay.BackgroundTransparency = 1
-	Overlay.BorderSizePixel = 0
-	Overlay.Parent = ScreenGui
+local k=Instance.new("Frame")
+k.Size=UDim2.new(0,420,0,250)
+k.Position=UDim2.new(.5,-210,.5,-125)
+k.BackgroundColor3=Color3.fromRGB(13,13,18)
+k.BorderSizePixel=0
+k.BackgroundTransparency=1
+k.Parent=i
 
-	local MainPanel = Instance.new("Frame")
-	MainPanel.Size = UDim2.new(0, 420, 0, 250)
-	MainPanel.Position = UDim2.new(0.5, -210, 0.5, -125)
-	MainPanel.BackgroundColor3 = Color3.fromRGB(13, 13, 18) -- Preto Premium
-	MainPanel.BorderSizePixel = 0
-	MainPanel.BackgroundTransparency = 1
-	MainPanel.Parent = ScreenGui
+local l=Instance.new("UICorner")
+l.CornerRadius=UDim.new(0,14)
+l.Parent=k
 
-	local Corner = Instance.new("UICorner")
-	Corner.CornerRadius = UDim.new(0, 14)
-	Corner.Parent = MainPanel
+local m=Instance.new("UIStroke")
+m.Color=Color3.fromRGB(212,175,55)
+m.Thickness=2
+m.Transparency=1
+m.Parent=k
 
-	local Stroke = Instance.new("UIStroke")
-	Stroke.Color = Color3.fromRGB(212, 175, 55) -- Borda Dourada
-	Stroke.Thickness = 2
-	Stroke.Transparency = 1
-	Stroke.Parent = MainPanel
+local h_lbl=Instance.new("TextLabel")
+h_lbl.Size=UDim2.new(1,-40,0,20)
+h_lbl.Position=UDim2.new(0,20,0,14)
+h_lbl.BackgroundTransparency=1
+h_lbl.Text="OCEAN LIFE — THE GOAT v1.0"
+h_lbl.TextColor3=Color3.fromRGB(212,175,55)
+h_lbl.TextSize=13
+h_lbl.Font=Enum.Font.GothamBold
+h_lbl.TextTransparency=1
+h_lbl.Parent=k
 
-	local HeaderLabel = Instance.new("TextLabel")
-	HeaderLabel.Size = UDim2.new(1, -40, 0, 22)
-	HeaderLabel.Position = UDim2.new(0, 20, 0, 14)
-	HeaderLabel.BackgroundTransparency = 1
-	HeaderLabel.Text = "OCEAN LIFE — THE GOAT v1.0"
-	HeaderLabel.TextColor3 = Color3.fromRGB(212, 175, 55) -- Dourado
-	HeaderLabel.TextSize = 13
-	HeaderLabel.Font = Enum.Font.GothamBold
-	HeaderLabel.TextTransparency = 1
-	HeaderLabel.Parent = MainPanel
+local n=Instance.new("TextLabel")
+n.Size=UDim2.new(1,-40,0,40)
+n.Position=UDim2.new(0,20,0,34)
+n.BackgroundTransparency=1
+n.Text="ACCESS DENIED"
+n.TextColor3=Color3.fromRGB(255,65,65)
+n.TextSize=25
+n.Font=Enum.Font.GothamBold
+n.TextTransparency=1
+n.Parent=k
 
-	local TitleLabel = Instance.new("TextLabel")
-	TitleLabel.Size = UDim2.new(1, -40, 0, 38)
-	TitleLabel.Position = UDim2.new(0, 20, 0, 38)
-	TitleLabel.BackgroundTransparency = 1
-	TitleLabel.Text = "ACCESS DENIED"
-	TitleLabel.TextColor3 = Color3.fromRGB(255, 65, 65) -- Vermelho
-	TitleLabel.TextSize = 24
-	TitleLabel.Font = Enum.Font.GothamBold
-	TitleLabel.TextTransparency = 1
-	TitleLabel.Parent = MainPanel
+local o=Instance.new("Frame")
+o.Size=UDim2.new(1,-40,0,1)
+o.Position=UDim2.new(0,20,0,80)
+o.BackgroundColor3=Color3.fromRGB(212,175,55)
+o.BackgroundTransparency=1
+o.BorderSizePixel=0
+o.Parent=k
 
-	local Divider = Instance.new("Frame")
-	Divider.Size = UDim2.new(1, -40, 0, 1)
-	Divider.Position = UDim2.new(0, 20, 0, 82)
-	Divider.BackgroundColor3 = Color3.fromRGB(212, 175, 55) -- Linha Dourada
-	Divider.BackgroundTransparency = 1
-	Divider.BorderSizePixel = 0
-	Divider.Parent = MainPanel
+local p=Instance.new("TextLabel")
+p.Size=UDim2.new(1,-50,0,50)
+p.Position=UDim2.new(0,25,0,92)
+p.BackgroundTransparency=1
+p.Text="You're not part of The Goat crew."
+p.TextColor3=Color3.fromRGB(212,175,55)
+p.TextSize=18
+p.Font=Enum.Font.GothamMedium
+p.TextWrapped=true
+p.TextTransparency=1
+p.Parent=k
 
-	local MessageLabel = Instance.new("TextLabel")
-	MessageLabel.Size = UDim2.new(1, -50, 0, 45)
-	MessageLabel.Position = UDim2.new(0, 25, 0, 95)
-	MessageLabel.BackgroundTransparency = 1
-	MessageLabel.Text = "You're not part of The Goat crew."
-	MessageLabel.TextColor3 = Color3.fromRGB(212, 175, 55) -- Dourado
-	MessageLabel.TextSize = 17
-	MessageLabel.Font = Enum.Font.GothamMedium
-	MessageLabel.TextWrapped = true
-	MessageLabel.TextTransparency = 1
-	MessageLabel.Parent = MainPanel
+local q=Instance.new("TextLabel")
+q.Size=UDim2.new(1,-50,0,25)
+q.Position=UDim2.new(0,25,0,145)
+q.BackgroundTransparency=1
+q.Text="Username: "..d
+q.TextColor3=Color3.fromRGB(150,150,160)
+q.TextSize=14
+q.Font=Enum.Font.Gotham
+q.TextTransparency=1
+q.Parent=k
 
-	local UserLabel = Instance.new("TextLabel")
-	UserLabel.Size = UDim2.new(1, -50, 0, 25)
-	UserLabel.Position = UDim2.new(0, 25, 0, 145)
-	UserLabel.BackgroundTransparency = 1
-	UserLabel.Text = "Username: " .. Username
-	UserLabel.TextColor3 = Color3.fromRGB(160, 160, 170)
-	UserLabel.TextSize = 14
-	UserLabel.Font = Enum.Font.Gotham
-	UserLabel.TextTransparency = 1
-	UserLabel.Parent = MainPanel
+local r=Instance.new("TextButton")
+r.Size=UDim2.new(0,150,0,40)
+r.Position=UDim2.new(.5,-75,1,-55)
+r.BackgroundColor3=Color3.fromRGB(130,24,24)
+r.BackgroundTransparency=1
+r.BorderSizePixel=0
+r.Text="CLOSE"
+r.TextColor3=Color3.fromRGB(255,255,255)
+r.TextSize=16
+r.Font=Enum.Font.GothamBold
+r.TextTransparency=1
+r.Parent=k
 
-	local CloseButton = Instance.new("TextButton")
-	CloseButton.Size = UDim2.new(0, 150, 0, 38)
-	CloseButton.Position = UDim2.new(0.5, -75, 1, -52)
-	CloseButton.BackgroundColor3 = Color3.fromRGB(130, 24, 24) -- Botão Vermelho Escuro
-	CloseButton.BackgroundTransparency = 1
-	CloseButton.BorderSizePixel = 0
-	CloseButton.Text = "CLOSE"
-	CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-	CloseButton.TextSize = 15
-	CloseButton.Font = Enum.Font.GothamBold
-	CloseButton.TextTransparency = 1
-	CloseButton.Parent = MainPanel
+local s=Instance.new("UICorner")
+s.CornerRadius=UDim.new(0,8)
+s.Parent=r
 
-	local BtnCorner = Instance.new("UICorner")
-	BtnCorner.CornerRadius = UDim.new(0, 8)
-	BtnCorner.Parent = CloseButton
+k.Size=UDim2.new(0,350,0,190)
+k.Position=UDim2.new(.5,-175,.5,-95)
 
-	-- Estado inicial da animação (mesmo cálculo do SL)
-	MainPanel.Size = UDim2.new(0, 350, 0, 190)
-	MainPanel.Position = UDim2.new(0.5, -175, 0.5, -95)
+b:Create(j,TweenInfo.new(.25),{BackgroundTransparency=.35}):Play()
 
-	-- Animação de abertura (Estilo SL)
-	TweenService:Create(Overlay, TweenInfo.new(0.25), { BackgroundTransparency = 0.35 }):Play()
+b:Create(k,TweenInfo.new(.45,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{
+Size=UDim2.new(0,420,0,250),
+Position=UDim2.new(.5,-210,.5,-125),
+BackgroundTransparency=0
+}):Play()
 
-	TweenService:Create(MainPanel, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-		Size = UDim2.new(0, 420, 0, 250),
-		Position = UDim2.new(0.5, -210, 0.5, -125),
-		BackgroundTransparency = 0
-	}):Play()
+b:Create(m,TweenInfo.new(.4),{Transparency=0}):Play()
 
-	TweenService:Create(Stroke, TweenInfo.new(0.4), { Transparency = 0 }):Play()
+task.wait(.15)
 
-	task.wait(0.15)
+b:Create(h_lbl,TweenInfo.new(.3),{TextTransparency=0}):Play()
+b:Create(n,TweenInfo.new(.3),{TextTransparency=0}):Play()
+b:Create(o,TweenInfo.new(.3),{BackgroundTransparency=0}):Play()
+b:Create(p,TweenInfo.new(.3),{TextTransparency=0}):Play()
+b:Create(q,TweenInfo.new(.3),{TextTransparency=0}):Play()
 
-	TweenService:Create(HeaderLabel, TweenInfo.new(0.3), { TextTransparency = 0 }):Play()
-	TweenService:Create(TitleLabel, TweenInfo.new(0.3), { TextTransparency = 0 }):Play()
-	TweenService:Create(Divider, TweenInfo.new(0.3), { BackgroundTransparency = 0 }):Play()
-	TweenService:Create(MessageLabel, TweenInfo.new(0.3), { TextTransparency = 0 }):Play()
-	TweenService:Create(UserLabel, TweenInfo.new(0.3), { TextTransparency = 0 }):Play()
+b:Create(r,TweenInfo.new(.3),{
+BackgroundTransparency=0,
+TextTransparency=0
+}):Play()
 
-	TweenService:Create(CloseButton, TweenInfo.new(0.3), {
-		BackgroundTransparency = 0,
-		TextTransparency = 0
-	}):Play()
+r.MouseButton1Click:Connect(function()
 
-	-- Animação de fechamento ao clicar em CLOSE
-	CloseButton.MouseButton1Click:Connect(function()
-		TweenService:Create(MainPanel, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
-			Size = UDim2.new(0, 350, 0, 190),
-			Position = UDim2.new(0.5, -175, 0.5, -95),
-			BackgroundTransparency = 1
-		}):Play()
+b:Create(k,TweenInfo.new(.3,Enum.EasingStyle.Back,Enum.EasingDirection.In),{
+Size=UDim2.new(0,350,0,190),
+Position=UDim2.new(.5,-175,.5,-95),
+BackgroundTransparency=1
+}):Play()
 
-		TweenService:Create(Overlay, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
-		TweenService:Create(Stroke, TweenInfo.new(0.15), { Transparency = 1 }):Play()
-		TweenService:Create(HeaderLabel, TweenInfo.new(0.15), { TextTransparency = 1 }):Play()
-		TweenService:Create(TitleLabel, TweenInfo.new(0.15), { TextTransparency = 1 }):Play()
-		TweenService:Create(Divider, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
-		TweenService:Create(MessageLabel, TweenInfo.new(0.15), { TextTransparency = 1 }):Play()
-		TweenService:Create(UserLabel, TweenInfo.new(0.15), { TextTransparency = 1 }):Play()
+b:Create(j,TweenInfo.new(.25),{BackgroundTransparency=1}):Play()
+b:Create(m,TweenInfo.new(.15),{Transparency=1}):Play()
+b:Create(h_lbl,TweenInfo.new(.15),{TextTransparency=1}):Play()
+b:Create(n,TweenInfo.new(.15),{TextTransparency=1}):Play()
+b:Create(o,TweenInfo.new(.15),{BackgroundTransparency=1}):Play()
+b:Create(p,TweenInfo.new(.15),{TextTransparency=1}):Play()
+b:Create(q,TweenInfo.new(.15),{TextTransparency=1}):Play()
 
-		TweenService:Create(CloseButton, TweenInfo.new(0.15), {
-			BackgroundTransparency = 1,
-			TextTransparency = 1
-		}):Play()
+b:Create(r,TweenInfo.new(.15),{
+BackgroundTransparency=1,
+TextTransparency=1
+}):Play()
 
-		task.wait(0.35)
-		ScreenGui:Destroy()
-	end)
+task.wait(.35)
+i:Destroy()
+end)
 end
 
--- Consulta o Worker do Ocean Life
-local Success, Response = pcall(function()
-	return game:HttpGet(WORKER_URL)
+local t,u=pcall(function()
+return game:HttpGet(e)
 end)
 
-if not Success then
-	local ErrMsg = tostring(Response)
-	if string.find(ErrMsg, "403") then
-		ShowAccessDenied()
-	else
-		warn("[Ocean Life — The Goat] Connection error:", ErrMsg)
-	end
-	return
+if not t then
+local v=tostring(u)
+warn("Ocean Life Loader - ERROR:",v)
+
+if string.find(v,"403") then
+f()
+else
+warn("Ocean Life Loader: failed to connect to server.")
 end
 
-if Response == "WHITELIST_ERROR" then
-	ShowAccessDenied()
-	return
+return
 end
 
-if Response == "AUTHORIZED" then
-	print("[Ocean Life — The Goat v1.0] Authorized:", Username)
-	-- Aqui entra a inicialização da sua interface/lógica autorizada
+if u=="WHITELIST_ERROR" then
+f()
+return
+end
+
+if u=="AUTHORIZED" then
+print("Ocean Life Loader - AUTHORIZED:",d)
+-- Chame aqui a interface ou módulo do seu projeto autorizado
+else
+warn("Ocean Life Loader - UNEXPECTED RESPONSE:",u)
 end

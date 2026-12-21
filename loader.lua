@@ -1,9 +1,6 @@
--- OL_Loader.lua
--- Cola isso no executor. Ele baixa o script real do Worker.
-
-local WORKER_URL = "https://ocean-life-loader.cadn-gta.workers.dev/?username="
+local WORKER_URL = "https://ocean-life-loader.cadn-gta.workers.dev/"
 local player = game:GetService("Players").LocalPlayer
-local username = player.Name  -- ou player.DisplayName, ou player.UserId
+local username = player.Name
 
 local url = WORKER_URL .. "?username=" .. username
 
@@ -26,7 +23,7 @@ end
 
 local fn, err = loadstring(script)
 if not fn then
-    warn("[OL] Erro de sintaxe no script: " .. tostring(err))
+    warn("[OL] Erro de sintaxe: " .. tostring(err))
     return
 end
 
